@@ -156,7 +156,7 @@ function App() {
         },
         body: JSON.stringify({
           symbol: symbol,
-          model_config: {
+          model_configuration: {
             model_type: selectedModel,
             ...JSON.parse(recommendation || '{}')
           },
