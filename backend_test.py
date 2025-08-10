@@ -121,7 +121,7 @@ class AIFinancialAnalyzerTester:
         """Test POST /api/train-model endpoint"""
         test_data = {
             "symbol": "AAPL",
-            "model_config": {
+            "model_configuration": {
                 "model_type": "LSTM",
                 "layers": 2,
                 "units": 50
