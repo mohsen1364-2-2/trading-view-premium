@@ -146,7 +146,7 @@ def engineer_features(data: pd.DataFrame) -> pd.DataFrame:
         data['bb_width'] = data['bb_upper'] - data['bb_lower']
         
         # Volume indicators
-        data['volume_sma'] = ta.volume.volume_sma(data['Close'], data['Volume'])
+        data['volume_sma'] = data['Volume'].rolling(window=20).mean()
         data['obv'] = ta.volume.on_balance_volume(data['Close'], data['Volume'])
         
         # Price position
