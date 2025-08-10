@@ -51,7 +51,7 @@ class ModelRecommendation(BaseModel):
 
 class TrainingRequest(BaseModel):
     symbol: str
-    model_config: Dict[str, Any]
+    model_configuration: Dict[str, Any]
     training_params: Dict[str, Any]
 
 class MarketData(BaseModel):
