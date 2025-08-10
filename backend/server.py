@@ -241,7 +241,7 @@ async def train_model(request: TrainingRequest):
         training_result = {
             "status": "training_started",
             "symbol": request.symbol,
-            "model_type": request.model_config.get("model_type", "unknown"),
+            "model_type": request.model_configuration.get("model_type", "unknown"),
             "training_id": str(uuid.uuid4()),
             "estimated_time": "15-30 minutes",
             "progress": 0
@@ -251,7 +251,7 @@ async def train_model(request: TrainingRequest):
         await db.training_jobs.insert_one({
             "id": training_result["training_id"],
             "symbol": request.symbol,
-            "config": request.model_config,
+            "config": request.model_configuration,
             "params": request.training_params,
             "status": "started",
             "created_at": datetime.utcnow()
