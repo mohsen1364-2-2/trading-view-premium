@@ -4,7 +4,7 @@ import json
 from datetime import datetime
 
 class AIFinancialAnalyzerTester:
-    def __init__(self, base_url="https://77df44bf-b2f6-4a23-abb4-7267f7473f2e.preview.emergentagent.com"):
+    def __init__(self, base_url="https://5da0e713-9107-4af4-b551-d08eaef8999e.preview.emergentagent.com"):
         self.base_url = base_url
         self.tests_run = 0
         self.tests_passed = 0
