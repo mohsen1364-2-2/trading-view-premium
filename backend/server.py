@@ -54,6 +54,34 @@ class ModelRecommendation(BaseModel):
     performance_estimate: Dict[str, float]
     reasoning: str
 
+class ChatMessage(BaseModel):
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    session_id: str
+    role: str  # "user" or "assistant"
+    content: str
+    timestamp: datetime = Field(default_factory=datetime.utcnow)
+    context: Optional[Dict[str, Any]] = None
+
+class ChatSession(BaseModel):
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    title: str
+    messages: List[ChatMessage] = []
+    created_at: datetime = Field(default_factory=datetime.utcnow)
+    updated_at: datetime = Field(default_factory=datetime.utcnow)
+    model_context: Dict[str, Any] = {}  # Store model discussions and decisions
+
+class CodeExecutionRequest(BaseModel):
+    code: str
+    session_id: str
+    context: Optional[Dict[str, Any]] = None
+
+class CodeExecutionResult(BaseModel):
+    success: bool
+    output: str
+    error: Optional[str] = None
+    execution_time: float
+    session_id: str
+
 class TrainingRequest(BaseModel):
     symbol: str
     model_configuration: Dict[str, Any]
