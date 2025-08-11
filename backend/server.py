@@ -18,6 +18,11 @@ import yfinance as yf
 from sklearn.preprocessing import MinMaxScaler
 from sklearn.model_selection import train_test_split
 import ta
+import subprocess
+import tempfile
+import sys
+import io
+from contextlib import redirect_stdout, redirect_stderr
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
